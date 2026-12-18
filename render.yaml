@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: notes-sync
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev --no-audit --no-fund
+    startCommand: node index.js
+    healthCheckPath: /
+    envVars:
+      - key: CONFIG_URL
+        sync: false
+      - key: CONFIG_TOKEN
+        sync: false
